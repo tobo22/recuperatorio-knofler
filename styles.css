@@ -34,7 +34,7 @@ canvas{
 
   display:flex;
   justify-content:space-between;
-  align-items:center;
+  align-items:flex-start;
 
   padding:0 20px;
 
@@ -59,12 +59,35 @@ canvas{
   color:#ff5a5a;
 }
 
-#mensaje{
+/* CENTRO */
+
+#centerInfo{
 
   position:absolute;
 
   left:50%;
+
   transform:translateX(-50%);
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+
+  gap:6px;
+}
+
+#winTarget{
+
+  color:white;
+
+  font-size:22px;
+  font-weight:bold;
+
+  text-shadow:0 0 10px black;
+}
+
+#mensaje{
 
   font-size:38px;
   font-weight:bold;
@@ -92,7 +115,7 @@ canvas{
   justify-content:center;
   align-items:center;
 
-  gap:25px;
+  gap:20px;
 
   color:white;
 }
@@ -102,6 +125,13 @@ canvas{
   font-size:60px;
 
   letter-spacing:3px;
+}
+
+.keysContainer{
+
+  display:flex;
+
+  gap:20px;
 }
 
 .config{
@@ -115,12 +145,12 @@ canvas{
 }
 
 .config label{
-  font-size:24px;
+  font-size:22px;
 }
 
 .config input{
 
-  width:120px;
+  width:240px;
   height:55px;
 
   border:none;
@@ -128,7 +158,9 @@ canvas{
 
   text-align:center;
 
-  font-size:28px;
+  font-size:24px;
+
+  text-transform:uppercase;
 }
 
 /* BOTONES */
@@ -228,12 +260,25 @@ canvas{
     text-align:center;
   }
 
+  .keysContainer{
+
+    flex-direction:column;
+  }
+
   .score{
-    font-size:22px;
+    font-size:20px;
   }
 
   #mensaje{
-    font-size:26px;
+    font-size:24px;
+  }
+
+  #winTarget{
+    font-size:18px;
+  }
+
+  .config input{
+    width:200px;
   }
 
   #mobileControls button{

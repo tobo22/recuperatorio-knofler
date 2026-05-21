@@ -7,12 +7,24 @@ const ctx = canvas.getContext("2d");
 const menu = document.getElementById("menu");
 const startBtn = document.getElementById("startBtn");
 const restartBtn = document.getElementById("restartBtn");
+
 const maxPointsInput = document.getElementById("maxPoints");
+
+const blueNameInput = document.getElementById("blueName");
+const redNameInput = document.getElementById("redName");
+
+const blueKeyInput = document.getElementById("blueKey");
+const redKeyInput = document.getElementById("redKey");
 
 // UI
 const scoreBlueEl = document.getElementById("scoreBlue");
 const scoreRedEl = document.getElementById("scoreRed");
+
+const bluePlayerName = document.getElementById("bluePlayerName");
+const redPlayerName = document.getElementById("redPlayerName");
+
 const mensaje = document.getElementById("mensaje");
+const winTarget = document.getElementById("winTarget");
 
 // MOBILE
 const btnBlue = document.getElementById("btnBlue");
@@ -28,11 +40,27 @@ window.addEventListener("resize", ()=>{
   canvas.height = window.innerHeight;
 });
 
-// GAME STATE
+// STORAGE
+blueNameInput.value =
+localStorage.getItem("bluePlayer") || "";
+
+redNameInput.value =
+localStorage.getItem("redPlayer") || "";
+
+blueKeyInput.value =
+localStorage.getItem("blueKey") || "w";
+
+redKeyInput.value =
+localStorage.getItem("redKey") || "p";
+
+// GAME
 let gameStarted = false;
 let gameOver = false;
 
-let maxPoints = 5;
+let maxPoints = 67;
+
+let blueKey = "w";
+let redKey = "p";
 
 // ARRAYS
 const disparos = [];
@@ -42,6 +70,49 @@ const cajas = [];
 startBtn.addEventListener("click", ()=>{
 
   maxPoints = parseInt(maxPointsInput.value) || 5;
+
+  winTarget.innerText =
+  "PUNTOS MAX: " + maxPoints;
+
+  // NOMBRES
+  const blueName =
+  blueNameInput.value.trim() || "Azul";
+
+  const redName =
+  redNameInput.value.trim() || "Rojo";
+
+  localStorage.setItem(
+    "bluePlayer",
+    blueName
+  );
+
+  localStorage.setItem(
+    "redPlayer",
+    redName
+  );
+
+  bluePlayerName.innerText = blueName;
+  redPlayerName.innerText = redName;
+
+  azul.name = blueName;
+  roja.name = redName;
+
+  // TECLAS
+  blueKey =
+  blueKeyInput.value.toLowerCase() || "w";
+
+  redKey =
+  redKeyInput.value.toLowerCase() || "p";
+
+  localStorage.setItem(
+    "blueKey",
+    blueKey
+  );
+
+  localStorage.setItem(
+    "redKey",
+    redKey
+  );
 
   menu.style.display = "none";
 
@@ -54,7 +125,7 @@ restartBtn.addEventListener("click", ()=>{
   location.reload();
 });
 
-// CLASE NAVE
+// NAVE
 class Nave{
 
   constructor(x,y,color){
@@ -79,11 +150,15 @@ class Nave{
     this.autoShootCooldown = 0;
 
     this.hitFlash = 0;
+
+    this.name = "";
   }
 
   update(){
 
-    // GIRAR SOLO SI NO AVANZA
+    if(gameOver) return;
+
+    // GIRAR
     if(!this.moving){
 
       this.angle += 0.04;
@@ -95,7 +170,7 @@ class Nave{
       this.avanzar();
     }
 
-    // DISPAROS
+    // DISPARAR
     if(this.shootPower){
 
       this.autoShootCooldown--;
@@ -124,7 +199,7 @@ class Nave{
       }
     }
 
-    // EFECTO HIT
+    // FLASH
     if(this.hitFlash > 0){
 
       this.hitFlash--;
@@ -136,7 +211,6 @@ class Nave{
     this.x += Math.cos(this.angle) * this.speed;
     this.y += Math.sin(this.angle) * this.speed;
 
-    // WRAP
     if(this.x < 0) this.x = canvas.width;
     if(this.x > canvas.width) this.x = 0;
 
@@ -154,7 +228,6 @@ class Nave{
 
     let currentColor = this.color;
 
-    // TITILAR
     if(this.hitFlash > 0){
 
       if(Math.floor(this.hitFlash / 3) % 2 === 0){
@@ -163,7 +236,6 @@ class Nave{
       }
     }
 
-    // POWER
     if(this.shootPower){
 
       ctx.shadowBlur = 20;
@@ -299,16 +371,22 @@ function ganar(nombre){
   azul.moving = false;
   roja.moving = false;
 
+  disparos.length = 0;
+
+  azul.shootPower = false;
+  roja.shootPower = false;
+
   mensaje.innerText =
   nombre + " GANÓ";
 
   restartBtn.style.display = "block";
 }
 
-// GENERAR CAJAS
+// CAJAS
 function spawnCaja(){
 
-  // MAXIMO 3
+  if(gameOver) return;
+
   if(cajas.length < 3){
 
     cajas.push(new Caja());
@@ -324,12 +402,14 @@ document.addEventListener("keydown",(e)=>{
 
   if(e.repeat) return;
 
-  if(e.key.toLowerCase() === "w"){
+  const key = e.key.toLowerCase();
+
+  if(key === blueKey){
 
     azul.moving = true;
   }
 
-  if(e.key.toLowerCase() === "p"){
+  if(key === redKey){
 
     roja.moving = true;
   }
@@ -339,12 +419,14 @@ document.addEventListener("keyup",(e)=>{
 
   if(!gameStarted || gameOver) return;
 
-  if(e.key.toLowerCase() === "w"){
+  const key = e.key.toLowerCase();
+
+  if(key === blueKey){
 
     azul.moving = false;
   }
 
-  if(e.key.toLowerCase() === "p"){
+  if(key === redKey){
 
     roja.moving = false;
   }
@@ -407,7 +489,6 @@ function gameLoop(){
 
     caja.draw();
 
-    // AZUL
     if(
       distancia(
         azul.x,
@@ -423,7 +504,6 @@ function gameLoop(){
       cajas.splice(i,1);
     }
 
-    // ROJA
     if(
       distancia(
         roja.x,
@@ -438,7 +518,6 @@ function gameLoop(){
 
       cajas.splice(i,1);
     }
-
   });
 
   // BALAS
@@ -471,7 +550,7 @@ function gameLoop(){
 
       if(roja.score >= maxPoints){
 
-        ganar("ROJO");
+        ganar(roja.name);
       }
     }
 
@@ -499,10 +578,9 @@ function gameLoop(){
 
       if(azul.score >= maxPoints){
 
-        ganar("AZUL");
+        ganar(azul.name);
       }
     }
-
   });
 
   requestAnimationFrame(gameLoop);

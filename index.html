@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Batalla de Naves</title>
+  <title>EXPEDITION 67t</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,7 +12,63 @@
   <!-- MENU -->
   <div id="menu">
 
-    <h1>BATALLA DE NAVES</h1>
+    <h1>EXPEDITION 67t</h1>
+
+    <div class="config">
+
+      <label>Nombre jugador azul</label>
+
+      <input
+        type="text"
+        id="blueName"
+        maxlength="12"
+        placeholder="Jugador Azul"
+      >
+
+    </div>
+
+    <div class="config">
+
+      <label>Nombre jugador rojo</label>
+
+      <input
+        type="text"
+        id="redName"
+        maxlength="12"
+        placeholder="Jugador Rojo"
+      >
+
+    </div>
+
+    <div class="keysContainer">
+
+      <div class="config">
+
+        <label>Tecla jugador azul</label>
+
+        <input
+          type="text"
+          id="blueKey"
+          maxlength="1"
+          placeholder="W"
+        >
+
+      </div>
+
+      <div class="config">
+
+        <label>Tecla jugador rojo</label>
+
+        <input
+          type="text"
+          id="redKey"
+          maxlength="1"
+          placeholder="P"
+        >
+
+      </div>
+
+    </div>
 
     <div class="config">
 
@@ -23,7 +79,7 @@
         id="maxPoints"
         min="1"
         max="20"
-        value="5"
+        value="67"
       >
 
     </div>
@@ -38,13 +94,23 @@
   <div id="ui">
 
     <div class="score azul">
-      Azul: <span id="scoreBlue">0</span>
+      <span id="bluePlayerName">Azul</span>:
+      <span id="scoreBlue">0</span>
     </div>
 
-    <div id="mensaje"></div>
+    <div id="centerInfo">
+
+      <div id="winTarget">
+        Primero a 5
+      </div>
+
+      <div id="mensaje"></div>
+
+    </div>
 
     <div class="score roja">
-      Roja: <span id="scoreRed">0</span>
+      <span id="redPlayerName">Roja</span>:
+      <span id="scoreRed">0</span>
     </div>
 
   </div>
@@ -56,7 +122,7 @@
   <!-- CANVAS -->
   <canvas id="game"></canvas>
 
-  <!-- CONTROLES MOBILE -->
+  <!-- MOBILE -->
   <div id="mobileControls">
 
     <button id="btnBlue">
