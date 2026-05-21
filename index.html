@@ -1,0 +1,75 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batalla de Naves</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MENU -->
+  <div id="menu">
+
+    <h1>BATALLA DE NAVES</h1>
+
+    <div class="config">
+
+      <label>Puntos para ganar</label>
+
+      <input
+        type="number"
+        id="maxPoints"
+        min="1"
+        max="20"
+        value="5"
+      >
+
+    </div>
+
+    <button id="startBtn">
+      JUGAR
+    </button>
+
+  </div>
+
+  <!-- UI -->
+  <div id="ui">
+
+    <div class="score azul">
+      Azul: <span id="scoreBlue">0</span>
+    </div>
+
+    <div id="mensaje"></div>
+
+    <div class="score roja">
+      Roja: <span id="scoreRed">0</span>
+    </div>
+
+  </div>
+
+  <button id="restartBtn">
+    REINICIAR
+  </button>
+
+  <!-- CANVAS -->
+  <canvas id="game"></canvas>
+
+  <!-- CONTROLES MOBILE -->
+  <div id="mobileControls">
+
+    <button id="btnBlue">
+      W
+    </button>
+
+    <button id="btnRed">
+      P
+    </button>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
